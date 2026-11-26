@@ -10,7 +10,8 @@ lingers; its own voice, not a stock thank-you note.
 
 So this program holds three drafts written for that brief and keeps the
 one that scores best on it: concrete images over abstractions, direct
-address over decoration, and no stock gratitude phrases at all.
+address over decoration, a lingering image the reader can return to,
+and no stock gratitude phrases at all.
 """
 
 import os
@@ -67,6 +68,11 @@ def score(text):
     for word in CONCRETE:
         if word in low:
             points += 2
+    # A lingering image (criterion 4): something the reader can return
+    # to after the last line — a folded corner, a margin note, a page
+    # kept for later — is worth more than another pretty sentence.
+    if "fold the corner" in low or "come back" in low:
+        points += 3
     # Direct address: the gratitude is aimed at its reader, not the air.
     points += low.count("you") * 1
     # Plain, unhurried pacing: sentences that breathe, none wasted.
